@@ -1,0 +1,439 @@
+{
+  "nav": {
+    "services": "Dienstleistungen",
+    "gallery": "Galerie",
+    "about": "Über mich",
+    "contact": "Kontakt",
+    "cta": "Termin anfragen"
+  },
+  "home": {
+    "subline": "Exklusive Reinigungsdienste by Aurika Makukha",
+    "slogan": "Der Goldstandard der Sauberkeit",
+    "servicesCta": "Dienstleistungen ansehen"
+  },
+  "termin": {
+    "kicker": "Termin",
+    "title": "Termin anfragen",
+    "subtitle": "Bitte senden Sie Ihre Anfrage. Wir melden uns diskret per E-Mail zurück.",
+    "close": "Schließen",
+    "nameLabel": "Name",
+    "namePh": "Ihr Name",
+    "contactLabel": "Kontakt",
+    "contactPh": "E-Mail oder Telefonnummer",
+    "serviceLabel": "Dienstleistung",
+    "serviceSelect": "Bitte auswählen",
+    "messageLabel": "Nachricht",
+    "messagePh": "Kurzbeschreibung (optional)",
+    "filesButton": "Fotos hinzufügen",
+    "filesEmpty": "Keine Dateien ausgewählt",
+    "filesSelected": "{count} Datei(en) ausgewählt",
+    "filesLabel": "Fotos (optional)",
+    "filesHint": "Sie können mehrere Bilder hinzufügen (z. B. Räume/Details).",
+    "cancel": "Abbrechen",
+    "submit": "Senden",
+    "sending": "Senden…",
+    "success": "Vielen Dank. Ihre Anfrage wurde gesendet.",
+    "error": "Leider gab es ein Problem. Bitte versuchen Sie es erneut.",
+    "service": {
+      "vip": "Exklusive VIP-Haushaltspflege",
+      "lifestyle": "Lifestyle-Entlastung",
+      "after": "After-Construction-Service",
+      "holiday": "Ferienresidenzen & Gästehäuser",
+      "office": "Praxen & Kanzleien",
+      "organizing": "Interior Organizing",
+      "concierge": "Concierge & Sonderwünsche"
+    }
+  },
+  "servicesPage": {
+    "hero": {
+      "kicker": "Das AURUM Portfolio",
+      "title": "Dienstleistungen",
+      "text": "Exzellenz in Reinigung & Organisation am Chiemsee — für Menschen mit höchsten Ansprüchen an Ästhetik, Diskretion und sichtbare Perfektion. Keine Standardpakete, sondern ein individuell abgestimmtes Konzept.",
+      "galleryCta": "Ergebnisse ansehen"
+    },
+    "philosophy": {
+      "kicker": "Philosophie",
+      "title": "Ordnung, die man auf den ersten Blick spürt.",
+      "subtitle": "Wir arbeiten komplex, detailverliebt und diskret — weil Ästhetik in den kleinen Dingen beginnt.",
+      "cards": {
+        "discretion": {
+          "title": "Diskretion",
+          "text": "Ruhige Abläufe, respektvoller Umgang, vertrauliche Betreuung — ohne unnötige Fragen."
+        },
+        "value": {
+          "title": "Werterhalt",
+          "text": "Sensible Oberflächen, hochwertige Materialien, schonende Methoden — mit Blick auf Langlebigkeit."
+        },
+        "precision": {
+          "title": "Detailpräzision",
+          "text": "Kanten, Fugen, Übergänge — dort entscheidet sich, ob ein Zuhause wirklich premium wirkt."
+        }
+      }
+    },
+    "list": {
+      "kicker": "Leistungen",
+      "title": "Premium-Services für anspruchsvolle Haushalte",
+      "subtitle": "Einzeln buchbar — oder als abgestimmtes Gesamtkonzept. Preise nennen wir bewusst nicht: Jede Anfrage wird individuell kalkuliert.",
+      "items": {
+        "vip": {
+          "title": "Exklusive VIP-Haushaltspflege",
+          "subtitle": "Nicht einfach Reinigung, sondern die Pflege Ihrer Werte.",
+          "bullets": {
+            "1": "Werterhaltende Unterhaltsreinigung für sensible Oberflächen (Marmor, Parkett).",
+            "2": "Präzise Detailreinigung bis in den kleinsten Winkel.",
+            "3": "Feste Ansprechpartnerin und absolute Diskretion.",
+            "4": "Flexible Terminplanung, angepasst an Ihren Rhythmus."
+          }
+        },
+        "lifestyle": {
+          "title": "Lifestyle-Entlastung",
+          "subtitle": "Wir schenken Ihnen Zeit zurück — ohne Kompromisse bei der Qualität.",
+          "bullets": {
+            "1": "Zuverlässige „Heinzelmännchen“-Betreuung im Hintergrund.",
+            "2": "Diskrete Einsätze, während Sie arbeiten oder reisen.",
+            "3": "Maximale Entlastung im täglichen Haushaltsmanagement.",
+            "4": "Routinen, die Ordnung und Ruhe nachhaltig verankern."
+          }
+        },
+        "after": {
+          "title": "After-Construction-Service",
+          "subtitle": "Vom Baustellenchaos zum bezugsfertigen Juwel.",
+          "bullets": {
+            "1": "Rückstandslose Entfernung von feinstem Baustaub.",
+            "2": "Intensivreinigung neuer Böden, Fenster und Sanitärbereiche.",
+            "3": "Feinreinigung für perfekte Licht- und Oberflächenwirkung.",
+            "4": "Schlüsselfertige Vorbereitung für Ihren Einzug."
+          }
+        },
+        "holiday": {
+          "title": "Ferienresidenzen & Gästehäuser",
+          "subtitle": "Fünf-Sterne-Standard für Ihre Immobilie am Chiemsee.",
+          "bullets": {
+            "1": "Perfektes „Welcome“-Erlebnis für neue Gäste.",
+            "2": "Gründliche Endreinigung & Wäscheservice nach Abreise.",
+            "3": "Saisonale Checks und Lüftungsservice bei Leerstand.",
+            "4": "Diskrete Betreuung im Hintergrund — zuverlässig & planbar."
+          }
+        },
+        "office": {
+          "title": "Privatpraxen & Kanzleien",
+          "subtitle": "Repräsentative Hygiene für einen professionellen ersten Eindruck.",
+          "bullets": {
+            "1": "Höchste Hygienestandards nach 4-Farben-System.",
+            "2": "Sichtbare Hygiene in Empfangs- und Wartebereichen.",
+            "3": "Desinfizierende Reinigung von sensiblen Flächen.",
+            "4": "Diskretion im Umgang mit sensiblen Arbeitsbereichen."
+          }
+        },
+        "organizing": {
+          "title": "Interior Organizing & Garderoben-Management",
+          "subtitle": "Ästhetische Ordnung, die Ruhe schafft.",
+          "bullets": {
+            "1": "Kuratieren & Organisieren von exklusiven Garderoben.",
+            "2": "Intelligente Optimierung von Stauraum und Abläufen.",
+            "3": "Schaffung von visueller Ruhe und Übersichtlichkeit.",
+            "4": "Ordnungssysteme, die im Alltag wirklich funktionieren."
+          }
+        },
+        "concierge": {
+          "title": "AURUM Concierge & Sonderwünsche",
+          "subtitle": "Maßgeschneidert auf Ihren Lebensstil.",
+          "bullets": {
+            "1": "Individuelle Service-Konzepte statt Standardpakete.",
+            "2": "Diskrete Umsetzung besonderer Anforderungen.",
+            "3": "Koordination nach Absprache — ruhig, zuverlässig, hochwertig.",
+            "4": "Sprechen Sie uns an — wir finden die passende Lösung."
+          }
+        }
+      }
+    },
+    "cta": {
+      "title": "Bereit für ein Zuhause, das Ruhe ausstrahlt?",
+      "text": "Senden Sie eine Anfrage mit ein paar Details und optionalen Fotos. Aurika antwortet in Ruhe per E-Mail — diskret und individuell."
+    }
+  },
+  "galleryPage": {
+    "heading": {
+      "kicker": "Galerie",
+      "title": "Ergebnisse, die man auf den ersten Blick spürt.",
+      "subtitle": "Premium-Reinigung ist sichtbar: Licht, Kanten, Übergänge, Oberflächen — dort entsteht der Goldstandard."
+    },
+    "items": {
+      "01": {
+        "alt": "AURUM — Detailreinigung: Oberflächen & Licht",
+        "caption": "Detailreinigung — sichtbare Perfektion im Licht"
+      },
+      "02": {
+        "alt": "AURUM — Ordnung & Ästhetik im Raum",
+        "caption": "Ordnung & Ästhetik — visuelle Ruhe im Alltag"
+      },
+      "03": {
+        "alt": "AURUM — Sanitärbereich: hygienische Präzision",
+        "caption": "Hygiene — präzise, diskret, kompromisslos"
+      },
+      "04": {
+        "alt": "AURUM — Küche: klare Linien, perfekter Eindruck",
+        "caption": "Repräsentative Räume — der erste Eindruck zählt"
+      }
+    },
+    "cta": {
+      "title": "Möchten Sie dieses Ergebnis in Ihrem Zuhause?",
+      "text": "Senden Sie eine kurze Anfrage — optional mit Fotos. Aurika antwortet per E-Mail in Ruhe und erstellt ein individuell passendes Konzept."
+    }
+  },
+  "about": {
+    "kicker": "Über mich",
+    "title": "Aurika Makukha",
+    "subtitle": "Exklusive Haushaltspflege — geprägt von Erfahrung, Präzision und Diskretion.",
+    "sectionTitle": "Meine Geschichte",
+    "p1": "Mein Name ist Aurika Makukha. Seit über 10 Jahren widme ich mich der Betreuung anspruchsvoller Privathaushalte und der Kunst des Haushaltsmanagements.",
+    "p2": "Für mich ist Reinigung weit mehr als nur eine Dienstleistung. Ich betrachte meine Arbeit wie ein Musiker seine Partitur: Ich lebe in der Melodie des Raumes, spüre jede Nuance und achte auf jedes kleinste Detail. Ein gepflegtes Zuhause ist für mich ein Gesamtkunstwerk, das aus der Harmonie von Sauberkeit und Struktur entsteht.",
+    "p3": "AURUM steht für Exzellenz, die man spürt — und für Vertrauen, auf das Sie bauen können.",
+    "philosophy": {
+      "kicker": "Philosophie",
+      "title": "Ruhe durch Ordnung",
+      "text": "Ich liebe es, Umgebungen zu schaffen, die Ruhe und Wohlbefinden ausstrahlen. Dabei sind es die kleinen Details – die oft unsichtbaren Handgriffe –, die am Ende den exklusiven Unterschied machen."
+    },
+    "promise": {
+      "kicker": "Versprechen",
+      "title": "Qualität & Diskretion",
+      "text": "Ich arbeite mit höchstem Anspruch an Qualität, Zuverlässigkeit und absoluter Diskretion. Jedes Objekt behandle ich mit demselben Respekt und derselben Sorgfalt, als wäre es mein eigenes Eigentum."
+    },
+    "signature": "AURUM – Exzellenz, die man spürt. Vertrauen, auf das Sie bauen können."
+  },
+  "contact": {
+    "kicker": "Kontakt",
+    "title": "Diskret. Klar. Per E-Mail.",
+    "subtitle": "Keine Standardpakete — jede Anfrage wird individuell abgestimmt. Wir antworten diskret per E-Mail.",
+    "emailCta": "E-Mail schreiben",
+    "cards": {
+      "email": {
+        "kicker": "Kontakt",
+        "title": "E-Mail",
+        "text": "Bitte kontaktieren Sie uns ausschließlich per E-Mail. So können wir diskret und strukturiert antworten — ohne Zeitdruck.",
+        "hint": "Tipp: Senden Sie optional Fotos im Terminformular — das hilft bei der ersten Einschätzung."
+      },
+      "flow": {
+        "kicker": "Ablauf",
+        "title": "So läuft es ab",
+        "steps": {
+          "1": { "kicker": "Schritt 1", "title": "Anfrage senden", "text": "Per E-Mail oder über „Termin anfragen“ — mit gewünschter Dienstleistung." },
+          "2": { "kicker": "Schritt 2", "title": "Rückmeldung", "text": "Wir antworten diskret per E-Mail und klären Details zur Planung." },
+          "3": { "kicker": "Schritt 3", "title": "Individuelles Konzept", "text": "Keine Pakete — jedes Objekt wird individuell und vertraulich abgestimmt." }
+        },
+        "noteLabel": "Hinweis:",
+        "noteText": "Wir veröffentlichen keine Preise auf der Website, da Umfang, Materialien und Anspruch je Objekt variieren."
+      },
+      "service": {
+        "kicker": "Service",
+        "title": "Region & Sprachen",
+        "region": {
+          "kicker": "Region",
+          "title": "Chiemsee & Umgebung",
+          "text": "Exklusive Betreuung von Privathaushalten, Ferienresidenzen und ausgewählten Objekten."
+        },
+        "lang": {
+          "kicker": "Sprachen",
+          "title": "DE / EN / RU",
+          "text": "Bitte schreiben Sie in der Sprache, die für Sie am angenehmsten ist."
+        }
+      },
+      "faq": {
+        "kicker": "Kurz & Klar",
+        "title": "FAQ",
+        "items": {
+          "1": { "q": "Wie schnell antworten Sie?", "a": "Per E-Mail — diskret und strukturiert. Bitte planen Sie etwas Zeit ein." },
+          "2": { "q": "Kann ich Fotos senden?", "a": "Ja — am besten über „Termin anfragen“. Bitte nur relevante Bilder." },
+          "3": { "q": "Gibt es Preislisten?", "a": "Nein. Jedes Objekt ist individuell — die Details klären wir vertraulich." }
+        }
+      }
+    },
+    "legal": {
+      "prefix": "Rechtliches:",
+      "datenschutz": "Datenschutz",
+      "impressum": "Impressum",
+      "cookies": "Cookies"
+    }
+  },
+  "footer": {
+    "emailOnly": "Kontakt ausschließlich per E-Mail",
+    "impressum": "Impressum",
+    "datenschutz": "Datenschutz",
+    "cookies": "Cookies"
+  },
+  "impressumPage": {
+    "meta": {
+      "title": "Impressum — AURUM",
+      "description": "Impressum gemäß § 5 DDG"
+    },
+    "heading": {
+      "kicker": "Rechtliches",
+      "title": "Impressum",
+      "subtitle": "Pflichtangaben für digitale Dienste gemäß § 5 DDG."
+    },
+    "disclaimer": "",
+    "sections": {
+      "provider": {
+        "title": "Angaben gemäß § 5 DDG",
+        "body": "AURUM — Exklusive Reinigungsdienste by Aurika Makukha\nInhaberin: Aurika Makukha\nAnschrift: Am Hackenzaun 8\nPLZ / Ort: 83233 Bernau am Chiemsee\nLand: Deutschland"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "E-Mail: newlife.deut@gmail.com\nTelefon: +49 151 14496733"
+      },
+      "liabilityContent": {
+        "title": "Haftung für Inhalte",
+        "body": "Als Diensteanbieter sind wir gemäß den allgemeinen Gesetzen für eigene Inhalte auf diesen Seiten verantwortlich. Wir übernehmen jedoch keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität der bereitgestellten Inhalte."
+      },
+      "liabilityLinks": {
+        "title": "Haftung für Links",
+        "body": "Unser Angebot enthält ggf. Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich."
+      },
+      "copyright": {
+        "title": "Urheberrecht",
+        "body": "Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Beiträge Dritter sind als solche gekennzeichnet. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung der jeweiligen Autorin bzw. des jeweiligen Autors."
+      },
+      "dispute": {
+        "title": "Streitbeilegung",
+        "body": "Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+      }
+    }
+  },
+  "privacyPage": {
+    "meta": {
+      "title": "Datenschutzerklärung — AURUM",
+      "description": "Informationen zur Verarbeitung personenbezogener Daten"
+    },
+    "heading": {
+      "kicker": "Rechtliches",
+      "title": "Datenschutzerklärung",
+      "subtitle": "Informationen gemäß DSGVO/BDSG und TDDDG (Cookies/Endgeräte-Zugriff)."
+    },
+    "disclaimer": "",
+    "sections": {
+      "controller": {
+        "title": "1. Verantwortlicher",
+        "body": "Verantwortlich für die Datenverarbeitung:\nAurika Makukha — AURUM\nAnschrift: TODO_STRASSE_HAUSNUMMER, TODO_PLZ_ORT, Deutschland\nE-Mail: TODO_EMAIL"
+      },
+      "general": {
+        "title": "2. Allgemeine Hinweise",
+        "body": "Wir verarbeiten personenbezogene Daten nur im Rahmen der gesetzlichen Bestimmungen (insb. DSGVO, BDSG). Diese Erklärung informiert über Art, Umfang, Zwecke und Rechtsgrundlagen der Verarbeitung sowie über Ihre Rechte."
+      },
+      "hosting": {
+        "title": "3. Hosting / technische Bereitstellung",
+        "body": "Unsere Website wird bei folgendem Anbieter gehostet: TODO_HOSTING_ANBIETER.\nDabei werden zur technischen Bereitstellung Daten verarbeitet (z. B. IP-Adresse, Zeitstempel, angeforderte Inhalte).\n\nRechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an sicherem und stabilem Betrieb)."
+      },
+      "serverLogs": {
+        "title": "4. Server-Logfiles",
+        "body": "Bei jedem Aufruf der Website können folgende Daten verarbeitet werden:\n• IP-Adresse\n• Datum und Uhrzeit des Zugriffs\n• aufgerufene Seite/Datei\n• Referrer-URL\n• Browser-/Betriebssystem-Informationen (User-Agent)\n• Statuscodes / übertragene Datenmenge\n\nZweck: Gewährleistung von Sicherheit, Stabilität und Fehleranalyse.\nRechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO."
+      },
+      "contactEmail": {
+        "title": "5. Kontaktaufnahme per E-Mail",
+        "body": "Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, E-Mail-Adresse, Inhalt der Nachricht), um Ihre Anfrage zu bearbeiten.\n\nRechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO (effiziente Bearbeitung von Anfragen)."
+      },
+      "appointmentForm": {
+        "title": "6. Anfrageformular („Termin anfragen“)",
+        "body": "Bei Nutzung des Formulars verarbeiten wir die von Ihnen angegebenen Daten (Name, Kontakt, gewünschte Dienstleistung, Nachricht), um Ihre Anfrage zu bearbeiten und mit Ihnen Kontakt aufzunehmen.\n\nRechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen) bzw. Art. 6 Abs. 1 lit. f DSGVO."
+      },
+      "uploads": {
+        "title": "7. Datei-Uploads (Fotos)",
+        "body": "Wenn Sie Fotos hochladen, verarbeiten wir diese ausschließlich zur Einschätzung Ihres Anliegens und zur Vorbereitung einer Rückmeldung.\nBitte laden Sie nur relevante Bilder hoch und vermeiden Sie unnötige personenbezogene Inhalte (z. B. Ausweise, fremde Personen).\n\nRechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO bzw. Art. 6 Abs. 1 lit. f DSGVO."
+      },
+      "cookies": {
+        "title": "8. Cookies / LocalStorage (TDDDG)",
+        "body": "Wir setzen technische Speicherungen ein, um grundlegende Funktionen bereitzustellen (z. B. Speicherung Ihrer Cookie-Einstellungen). Diese sind für den Betrieb erforderlich.\n\nEinwilligungspflichtige Cookies/Tracker (z. B. Analytics/Marketing) setzen wir nur ein, wenn Sie ausdrücklich einwilligen.\n\nRechtsgrundlagen:\n• Technisch erforderliche Speicherungen: § 25 Abs. 2 TDDDG.\n• Einwilligungspflichtige Speicherungen: § 25 Abs. 1 TDDDG i. V. m. Art. 6 Abs. 1 lit. a DSGVO (Einwilligung).\n\nHinweis: Analytics/Marketing ist derzeit: TODO_STATUS (z. B. „nicht im Einsatz“)."
+      },
+      "recipients": {
+        "title": "9. Empfänger / Weitergabe",
+        "body": "Wir geben personenbezogene Daten nur weiter, wenn dies zur Bearbeitung erforderlich ist oder eine gesetzliche Pflicht besteht.\nMögliche Empfänger: Hosting-Anbieter (technische Bereitstellung), E-Mail-Dienst (Kommunikation).\n\nDrittlandtransfer (außerhalb EU/EWR): TODO_DRITTLAND (z. B. „nicht geplant“)."
+      },
+      "retention": {
+        "title": "10. Speicherdauer",
+        "body": "Wir speichern Daten nur so lange, wie es für die Bearbeitung Ihrer Anfrage erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen.\nServer-Logfiles werden in der Regel zeitnah gelöscht (z. B. wenige Tage/Wochen), sofern keine sicherheitsrelevante Speicherung erforderlich ist."
+      },
+      "rights": {
+        "title": "11. Ihre Rechte",
+        "body": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch.\nSofern Sie eine Einwilligung erteilt haben, können Sie diese jederzeit mit Wirkung für die Zukunft widerrufen."
+      },
+      "complaint": {
+        "title": "12. Beschwerderecht",
+        "body": "Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer personenbezogenen Daten gegen die DSGVO verstößt (Art. 77 DSGVO)."
+      },
+      "security": {
+        "title": "13. Sicherheit",
+        "body": "Wir treffen angemessene technische und organisatorische Maßnahmen, um Ihre Daten gegen Verlust, Missbrauch oder unbefugten Zugriff zu schützen."
+      },
+      "updates": {
+        "title": "14. Aktualität",
+        "body": "Wir können diese Datenschutzerklärung bei Bedarf anpassen, z. B. bei Änderungen der Website oder rechtlichen Anforderungen."
+      }
+    },
+    "notes": "Wichtig: Ersetzen Sie alle TODO_* Platzhalter durch echte Angaben.\nWenn Sie künftig Tools wie Analytics, Google Fonts (extern), Maps, YouTube, Captcha etc. einsetzen, muss die Datenschutzerklärung entsprechend erweitert werden."
+  },
+  "cookie": {
+    "banner": {
+      "kicker": "Cookies & Datenschutz",
+      "text": "Wir verwenden notwendige Speicherungen für grundlegende Funktionen (z. B. Speicherung Ihrer Auswahl). Optional können Sie Analytics und Marketing erlauben. Sie können Ihre Auswahl jederzeit anpassen.",
+      "settings": "Einstellungen",
+      "necessary": "Nur notwendig",
+      "acceptAll": "Alle akzeptieren"
+    },
+    "modal": {
+      "title": "Cookie-Einstellungen",
+      "subtitle": "Notwendige Cookies sind immer aktiv. Optional können Sie Analytics und Marketing aktivieren.",
+      "close": "Schließen",
+      "alwaysOn": "Immer aktiv",
+      "active": "Aktiv",
+      "necessaryOnly": "Nur notwendig",
+      "save": "Auswahl speichern",
+      "necessary": {
+        "title": "Notwendig",
+        "text": "Für grundlegende Funktionen (z. B. Consent-Speicherung)."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "text": "Hilft uns, die Website zu verbessern (nur falls eingesetzt)."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "text": "Personalisierung & Marketing (nur falls eingesetzt)."
+      }
+    },
+    "tab": {
+      "aria": "Cookie-Einstellungen öffnen",
+      "title": "Cookie-Einstellungen"
+    },
+    "footerLink": "Cookie-Einstellungen"
+  },
+  "cookiesPage": {
+    "meta": {
+      "title": "Cookies — AURUM",
+      "description": "Informationen zu Cookies und Einstellungen"
+    },
+    "heading": {
+      "kicker": "Rechtliches",
+      "title": "Cookies",
+      "subtitle": "Hier erklären wir, welche Speicherungen wir nutzen und wie Sie Ihre Auswahl ändern können."
+    },
+    "sections": {
+      "necessary": {
+        "title": "Notwendige Cookies / LocalStorage",
+        "body": "Wir verwenden technisch notwendige Speicherungen, um grundlegende Funktionen der Website bereitzustellen.\nDazu gehört insbesondere das Speichern Ihrer Cookie-Auswahl (Consent) in Ihrem Browser."
+      },
+      "analytics": {
+        "title": "Analytics (optional)",
+        "body": "Analytics wird nur aktiviert, wenn Sie ausdrücklich zustimmen — und nur, sofern wir ein entsprechendes Tool tatsächlich einsetzen.\nAktuell kann diese Kategorie deaktiviert bleiben, ohne dass die Website-Funktionalität eingeschränkt wird."
+      },
+      "marketing": {
+        "title": "Marketing (optional)",
+        "body": "Marketing-Technologien werden nur aktiviert, wenn Sie ausdrücklich zustimmen — und nur, sofern wir solche Technologien tatsächlich einsetzen.\nAuch diese Kategorie ist optional und nicht notwendig für den Betrieb der Website."
+      },
+      "change": {
+        "title": "Auswahl ändern",
+        "body": "Sie können Ihre Auswahl jederzeit ändern:\n• über die kleine Cookie-Schaltfläche (Tab) am Bildschirmrand\n• oder über den Link im Footer („Cookie-Einstellungen“)."
+      }
+    }
+  }
+}
+
+

@@ -1,0 +1,410 @@
+{
+  "nav": {
+    "services": "Services",
+    "gallery": "Gallery",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "Request an appointment"
+  },
+  "termin": {
+    "kicker": "Appointment",
+    "title": "Request an appointment",
+    "subtitle": "Send your request and we’ll reply discreetly by email.",
+    "close": "Close",
+    "nameLabel": "Name",
+    "namePh": "Your name",
+    "contactLabel": "Contact",
+    "contactPh": "Email or phone number",
+    "serviceLabel": "Service",
+    "serviceSelect": "Please select",
+    "messageLabel": "Message",
+    "messagePh": "Short description (optional)",
+    "filesButton": "Upload photos",
+    "filesEmpty": "No files selected",
+    "filesSelected": "{count} file(s) selected",
+    "filesLabel": "Photos (optional)",
+    "filesHint": "You can add multiple images (e.g., rooms/details).",
+    "cancel": "Cancel",
+    "submit": "Send",
+    "sending": "Sending…",
+    "success": "Thank you. Your request has been sent.",
+    "error": "Something went wrong. Please try again.",
+    "service": {
+      "vip": "Exclusive VIP household care",
+      "lifestyle": "Lifestyle support",
+      "after": "After-construction service",
+      "holiday": "Holiday residences & guest houses",
+      "office": "Private practices & offices",
+      "organizing": "Interior organizing",
+      "concierge": "Concierge & special requests"
+    }
+  },
+  "home": {
+    "subline": "Exclusive cleaning services by Aurika Makukha",
+    "slogan": "The gold standard of cleanliness",
+    "servicesCta": "View services"
+  },
+  "servicesPage": {
+    "hero": {
+      "kicker": "The AURUM Portfolio",
+      "title": "Services",
+      "text": "Excellence in cleaning & organization at Chiemsee — for clients with the highest standards of aesthetics, discretion and visible perfection. No standard packages — every request is tailored individually.",
+      "galleryCta": "View results"
+    },
+    "philosophy": {
+      "kicker": "Philosophy",
+      "title": "Order you can feel at first glance.",
+      "subtitle": "We work comprehensively, with an eye for detail and with discretion — because aesthetics start with the small things.",
+      "cards": {
+        "discretion": {
+          "title": "Discretion",
+          "text": "Quiet processes, respectful presence, confidential care — without unnecessary questions."
+        },
+        "value": {
+          "title": "Value preservation",
+          "text": "Sensitive surfaces, premium materials, gentle methods — focused on longevity."
+        },
+        "precision": {
+          "title": "Detail precision",
+          "text": "Edges, joints, transitions — that’s where a home becomes truly premium."
+        }
+      }
+    },
+    "list": {
+      "kicker": "Services",
+      "title": "Premium care for demanding households",
+      "subtitle": "Book individually — or as a coordinated overall concept. We don’t publish prices: each request is calculated individually.",
+      "items": {
+        "vip": {
+          "title": "Exclusive VIP household care",
+          "subtitle": "Not just cleaning — the care of what you value.",
+          "bullets": {
+            "1": "Value-preserving maintenance cleaning for delicate surfaces (marble, parquet).",
+            "2": "Precision detail work down to the smallest corner.",
+            "3": "One dedicated contact and absolute discretion.",
+            "4": "Flexible scheduling adapted to your rhythm."
+          }
+        },
+        "lifestyle": {
+          "title": "Lifestyle support",
+          "subtitle": "We give you your time back — without compromising quality.",
+          "bullets": {
+            "1": "Reliable, invisible support in the background.",
+            "2": "Discreet visits while you work or travel.",
+            "3": "Maximum relief in daily household management.",
+            "4": "Routines that anchor order and calm long-term."
+          }
+        },
+        "after": {
+          "title": "After-construction service",
+          "subtitle": "From construction chaos to a move-in ready jewel.",
+          "bullets": {
+            "1": "Complete removal of fine construction dust.",
+            "2": "Deep cleaning of new floors, windows and sanitary areas.",
+            "3": "Fine detailing for perfect light and surface effect.",
+            "4": "Turnkey preparation for your move-in."
+          }
+        },
+        "holiday": {
+          "title": "Holiday residences & guest houses",
+          "subtitle": "Five-star standard for your property at Chiemsee.",
+          "bullets": {
+            "1": "A perfect welcome experience for new guests.",
+            "2": "Thorough end cleaning & laundry service after departure.",
+            "3": "Seasonal checks and ventilation service during vacancy.",
+            "4": "Discreet care in the background — reliable and predictable."
+          }
+        },
+        "office": {
+          "title": "Private practices & offices",
+          "subtitle": "Representative hygiene for a professional first impression.",
+          "bullets": {
+            "1": "Highest hygiene standards based on the 4-color system.",
+            "2": "Visible hygiene in reception and waiting areas.",
+            "3": "Disinfecting cleaning of sensitive surfaces.",
+            "4": "Discretion when working in sensitive environments."
+          }
+        },
+        "organizing": {
+          "title": "Interior organizing & wardrobe management",
+          "subtitle": "Aesthetic order that creates calm.",
+          "bullets": {
+            "1": "Curating & organizing premium wardrobes.",
+            "2": "Smart optimization of storage and routines.",
+            "3": "Creating visual calm and clarity.",
+            "4": "Order systems that truly work in everyday life."
+          }
+        },
+        "concierge": {
+          "title": "AURUM concierge & special requests",
+          "subtitle": "Tailored to your lifestyle.",
+          "bullets": {
+            "1": "Individual service concepts instead of packages.",
+            "2": "Discreet execution of special requirements.",
+            "3": "Coordination by arrangement — calm, reliable, premium.",
+            "4": "Reach out — we’ll find the right solution."
+          }
+        }
+      }
+    },
+    "cta": {
+      "title": "Ready for a home that radiates calm?",
+      "text": "Send a request with a few details and optional photos. Aurika will reply by email — discreet and tailored."
+    }
+  },
+  "galleryPage": {
+    "heading": {
+      "kicker": "Gallery",
+      "title": "Results you can feel at first glance.",
+      "subtitle": "Premium cleaning is visible: light, edges, transitions, surfaces — that’s where the gold standard is created."
+    },
+    "items": {
+      "01": {
+        "alt": "AURUM — Detail cleaning: surfaces & light",
+        "caption": "Detail work — visible perfection in the light"
+      },
+      "02": {
+        "alt": "AURUM — Order & aesthetics in the space",
+        "caption": "Order & aesthetics — visual calm in everyday life"
+      },
+      "03": {
+        "alt": "AURUM — Bathroom area: hygienic precision",
+        "caption": "Hygiene — precise, discreet, uncompromising"
+      },
+      "04": {
+        "alt": "AURUM — Kitchen: clean lines, perfect impression",
+        "caption": "Representative spaces — first impressions matter"
+      }
+    },
+    "cta": {
+      "title": "Would you like this result in your home?",
+      "text": "Send a short request — optionally with photos. Aurika will reply by email and create a concept tailored to your space."
+    }
+  },
+  "about": {
+    "kicker": "About",
+    "title": "Aurika Makukha",
+    "subtitle": "Exclusive household care — shaped by experience, precision and discretion.",
+    "sectionTitle": "My story",
+    "p1": "My name is Aurika Makukha. For more than 10 years, I have been dedicated to caring for demanding private households and to the craft of household management.",
+    "p2": "For me, cleaning is far more than a service. I approach my work the way a musician approaches a score: I feel the rhythm of a space, sense every nuance, and focus on even the smallest detail. A well-kept home is a complete work of art — created through the harmony of cleanliness and structure.",
+    "p3": "AURUM stands for excellence you can feel — and trust you can rely on.",
+    "philosophy": {
+      "kicker": "Philosophy",
+      "title": "Calm through order",
+      "text": "I love creating environments that radiate calm and wellbeing. And it’s the small details — often the invisible touches — that ultimately create the exclusive difference."
+    },
+    "promise": {
+      "kicker": "Promise",
+      "title": "Quality & discretion",
+      "text": "I work with the highest standards of quality, reliability and absolute discretion. I treat every property with the same respect and care as if it were my own."
+    },
+    "signature": "AURUM — excellence you can feel. Trust you can rely on."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Discrete. Clear. By email.",
+    "subtitle": "No standard packages — every request is tailored individually. We reply discreetly by email.",
+    "emailCta": "Send an email",
+    "cards": {
+      "email": {
+        "kicker": "Contact",
+        "title": "Email",
+        "text": "Please contact us by email only. This allows us to respond discreetly and in a structured way — without time pressure.",
+        "hint": "Tip: You can optionally add photos in the appointment form — it helps with the first assessment."
+      },
+      "flow": {
+        "kicker": "Process",
+        "title": "How it works",
+        "steps": {
+          "1": {
+            "kicker": "Step 1",
+            "title": "Send a request",
+            "text": "By email or via “Request an appointment” — include the service you need."
+          },
+          "2": {
+            "kicker": "Step 2",
+            "title": "We reply",
+            "text": "We respond discreetly by email and clarify details for planning."
+          },
+          "3": {
+            "kicker": "Step 3",
+            "title": "Tailored concept",
+            "text": "No packages — every property is handled individually and confidentially."
+          }
+        },
+        "noteLabel": "Note:",
+        "noteText": "We don’t publish prices on the website because scope, materials and requirements vary by property."
+      },
+      "service": {
+        "kicker": "Service",
+        "title": "Region & Languages",
+        "region": {
+          "kicker": "Region",
+          "title": "Chiemsee & nearby areas",
+          "text": "Exclusive care for private households, holiday residences and selected properties."
+        },
+        "lang": {
+          "kicker": "Languages",
+          "title": "DE / EN / RU",
+          "text": "Feel free to write in the language that’s most comfortable for you."
+        }
+      },
+      "faq": {
+        "kicker": "Quick & clear",
+        "title": "FAQ",
+        "items": {
+          "1": {
+            "q": "How fast do you reply?",
+            "a": "By email — discreet and structured. Please allow a little time."
+          },
+          "2": {
+            "q": "Can I send photos?",
+            "a": "Yes — best via “Request an appointment”. Please send only relevant images."
+          },
+          "3": {
+            "q": "Do you have price lists?",
+            "a": "No. Every property is individual — details are discussed confidentially."
+          }
+        }
+      }
+    },
+    "legal": {
+      "prefix": "Legal:",
+      "datenschutz": "Privacy policy",
+      "impressum": "Imprint",
+      "cookies": "Cookies"
+    }
+  },
+  "footer": {
+    "emailOnly": "Contact via email only",
+    "impressum": "Imprint",
+    "datenschutz": "Privacy policy",
+    "cookies": "Cookies"
+  },
+  "impressumPage": {
+    "meta": {
+      "title": "Legal notice — AURUM",
+      "description": "Legal notice (Impressum) according to German law (§ 5 DDG)"
+    },
+    "heading": {
+      "kicker": "Legal",
+      "title": "Legal notice (Impressum)",
+      "subtitle": "Mandatory information for digital services under German law (§ 5 DDG)."
+    },
+    "disclaimer": "Note: The German version is legally binding. This is an informational translation.",
+    "sections": {
+      "provider": {
+        "title": "Provider information (§ 5 DDG)",
+        "body": "AURUM — Exclusive cleaning services by Aurika Makukha\nOwner: Aurika Makukha\nAddress: Am Hackenzaun 8\nZIP / City: 83233 Bernau am Chiemsee\nCountry: Germany"
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Email: newlife.deut@gmail.com\nPhone: +49 151 14496733"
+      },
+      "liabilityContent": {
+        "title": "Liability for content",
+        "body": "We make every effort to keep information on this website accurate and up to date. However, we do not accept liability for completeness, accuracy or timeliness of the content provided."
+      },
+      "liabilityLinks": {
+        "title": "Liability for links",
+        "body": "This website may contain links to external third-party websites. We have no influence over their content and therefore cannot accept liability for these external contents."
+      },
+      "copyright": {
+        "title": "Copyright",
+        "body": "Content and works created by the site operator are subject to German copyright law. Reproduction or use beyond the limits of copyright requires written permission."
+      },
+      "dispute": {
+        "title": "Dispute resolution",
+        "body": "We are neither obliged nor willing to participate in dispute resolution proceedings before a consumer arbitration board."
+      }
+    },
+    "notes": "Replace all TODO_* placeholders with real data.\nRemove sections that do not apply (register, VAT ID, editorial responsibility)."
+  },
+  "privacyPage": {
+    "meta": { "title": "Privacy policy — AURUM", "description": "Information about the processing of personal data" },
+    "heading": { "kicker": "Legal", "title": "Privacy policy", "subtitle": "Information under GDPR and German law (TDDDG for cookies/device storage)." },
+    "disclaimer": "Note: The German version is legally binding. This is an informational translation.",
+    "sections": {
+      "controller": { "title": "1. Controller", "body": "Controller:\nAurika Makukha — AURUM\nAddress: TODO_STRASSE_HAUSNUMMER, TODO_PLZ_ORT, Germany\nEmail: TODO_EMAIL" },
+      "general": { "title": "2. General information", "body": "We process personal data only in accordance with applicable laws (in particular GDPR). This policy explains purposes, scope, legal bases and your rights." },
+      "hosting": { "title": "3. Hosting / technical provision", "body": "Hosting provider: TODO_HOSTING_ANBIETER.\nFor technical provision, data such as IP address and timestamps may be processed.\nLegal basis: Art. 6(1)(f) GDPR (legitimate interest in secure and stable operation)." },
+      "serverLogs": { "title": "4. Server log files", "body": "When you access the website, the following data may be processed:\n• IP address\n• date and time\n• requested page/file\n• referrer URL\n• user agent (browser/OS)\n• status codes / transferred data\nPurpose: security, stability and troubleshooting.\nLegal basis: Art. 6(1)(f) GDPR." },
+      "contactEmail": { "title": "5. Contact by email", "body": "If you contact us by email, we process your data to handle your request.\nLegal basis: Art. 6(1)(b) GDPR and/or Art. 6(1)(f) GDPR." },
+      "appointmentForm": { "title": "6. Appointment request form", "body": "When using the form, we process your details (name, contact, service, message) to handle your request.\nLegal basis: Art. 6(1)(b) GDPR and/or Art. 6(1)(f) GDPR." },
+      "uploads": { "title": "7. Photo uploads", "body": "Uploaded photos are used only to assess your request.\nPlease upload only relevant images and avoid unnecessary personal information.\nLegal basis: Art. 6(1)(b) and/or Art. 6(1)(f) GDPR." },
+      "cookies": { "title": "8. Cookies / LocalStorage (TDDDG)", "body": "We use technically necessary storage (e.g., to save cookie settings).\nConsent-based cookies/trackers (analytics/marketing) are used only with your explicit consent.\nLegal bases: § 25(2) TDDDG (necessary) / § 25(1) TDDDG + Art. 6(1)(a) GDPR (consent).\nAnalytics/marketing status: TODO_STATUS." },
+      "recipients": { "title": "9. Recipients / sharing", "body": "We share data only when necessary or legally required.\nPossible recipients: hosting provider, email service provider.\nThird-country transfers (outside EU/EEA): TODO_DRITTLAND." },
+      "retention": { "title": "10. Retention", "body": "We store data only as long as needed to handle your request or to meet legal obligations.\nServer logs are typically deleted after a short period unless needed for security." },
+      "rights": { "title": "11. Your rights", "body": "You have rights to access, rectification, deletion, restriction, portability and objection. If processing is based on consent, you may withdraw consent at any time." },
+      "complaint": { "title": "12. Right to complain", "body": "You have the right to lodge a complaint with a supervisory authority (Art. 77 GDPR)." },
+      "security": { "title": "13. Security", "body": "We apply appropriate technical and organizational measures to protect your data." },
+      "updates": { "title": "14. Updates", "body": "We may update this policy if necessary, e.g., due to website changes or legal requirements." }
+    },
+    "notes": "Replace all TODO_* placeholders.\nIf you add analytics, external fonts, maps, video embeds, captcha etc., update this policy accordingly."
+  },
+  "cookie": {
+    "banner": {
+      "kicker": "Cookies & privacy",
+      "text": "We use necessary storage for basic functionality (e.g., saving your choice). Optionally, you can allow analytics and marketing. You can change your choice at any time.",
+      "settings": "Settings",
+      "necessary": "Necessary only",
+      "acceptAll": "Accept all"
+    },
+    "modal": {
+      "title": "Cookie settings",
+      "subtitle": "Necessary cookies are always active. Optionally, you can enable analytics and marketing.",
+      "close": "Close",
+      "alwaysOn": "Always on",
+      "active": "On",
+      "necessaryOnly": "Necessary only",
+      "save": "Save selection",
+      "necessary": {
+        "title": "Necessary",
+        "text": "Required for core functionality (e.g., saving consent)."
+      },
+      "analytics": {
+        "title": "Analytics",
+        "text": "Helps improve the website (only if used)."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "text": "Personalization & marketing (only if used)."
+      }
+    },
+    "tab": {
+      "aria": "Open cookie settings",
+      "title": "Cookie settings"
+    },
+    "footerLink": "Cookie settings"
+  },
+  "cookiesPage": {
+    "meta": {
+      "title": "Cookies — AURUM",
+      "description": "Information about cookies and settings"
+    },
+    "heading": {
+      "kicker": "Legal",
+      "title": "Cookies",
+      "subtitle": "Here we explain what storage we use and how you can change your selection."
+    },
+    "sections": {
+      "necessary": {
+        "title": "Necessary cookies / LocalStorage",
+        "body": "We use technically necessary storage to provide core website functionality.\nThis includes saving your cookie selection (consent) in your browser."
+      },
+      "analytics": {
+        "title": "Analytics (optional)",
+        "body": "Analytics is enabled only if you explicitly consent — and only if we actually use an analytics tool.\nThis category can remain off without affecting core functionality."
+      },
+      "marketing": {
+        "title": "Marketing (optional)",
+        "body": "Marketing technologies are enabled only if you explicitly consent — and only if we actually use such technologies.\nThis category is optional and not required for the website to work."
+      },
+      "change": {
+        "title": "Change your selection",
+        "body": "You can change your choice at any time:\n• via the small cookie button (tab) on the screen edge\n• or via the footer link (“Cookie settings”)."
+      }
+    }
+  }
+}

@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AURUM — Premium Cleaning Website (Next.js + next-intl)
 
-## Getting Started
+AURUM is a multilingual (DE/EN/RU) marketing website with a premium appointment/request modal.
+It includes email notifications via SMTP, optional customer auto-reply, and rate limiting via Upstash.
 
-First, run the development server:
+## Tech Stack
+
+- Next.js (App Router)
+- next-intl (i18n with locale prefix `/de|en|ru`)
+- TailwindCSS
+- Nodemailer (SMTP)
+- Upstash Redis + Ratelimit (anti-spam)
+
+## Project Structure (important parts)
+
+- `src/app/[locale]/(site)/...` — site pages
+- `src/app/api/termin/route.ts` — appointment form API (uploads + mail + rate limit)
+- `src/lib/i18n/request.ts` — next-intl request config
+- `src/messages/{de,en,ru}.json` — translation dictionaries
+- `public/email-logo.png` — logo embedded in emails via CID (recommended)
+
+## Getting Started (Local)
+
+Install dependencies:
 
 ```bash
+npm install
+
+Run dev server:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
+	•	http://localhost:3000/de
+	•	http://localhost:3000/en
+	•	http://localhost:3000/ru
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Locale prefix is always enabled via middleware.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+i18n Key Check
 
-## Learn More
+This project includes a script to validate translation keys:
 
-To learn more about Next.js, take a look at the following resources:
+npm run i18n:check
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Create .env.local (do not commit it). Required variables:
 
-## Deploy on Vercel
+Mail (SMTP)
+	•	SMTP_HOST — SMTP host
+	•	SMTP_PORT — SMTP port (465 secure / 587 STARTTLS)
+	•	SMTP_USER — SMTP username
+	•	SMTP_PASS — SMTP password
+	•	SMTP_FROM — sender address (e.g. "AURUM <info@aurum-cleaning.de>")
+	•	MAIL_TO — owner inbox (where requests arrive)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Optional SMTP settings:
+	•	SMTP_SECURE — true|false (auto inferred from port if not set)
+	•	SMTP_TLS_REJECT_UNAUTHORIZED — true|false (default true)
+	•	SMTP_CONNECTION_TIMEOUT — ms (default 10000)
+	•	SMTP_GREETING_TIMEOUT — ms (default 10000)
+	•	SMTP_SOCKET_TIMEOUT — ms (default 20000)
+	•	SMTP_POOL — true|false
+	•	SMTP_MAX_CONNECTIONS — number
+	•	SMTP_MAX_MESSAGES — number
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Upload limits
+	•	UPLOAD_MAX_BYTES — total max bytes for all files (default 10MB)
+	•	UPLOAD_MAX_FILE_BYTES — max bytes per file (default 5MB)
+
+Upstash (Rate limit)
+
+Upstash client uses Redis.fromEnv() — you must set the REST env vars:
+	•	UPSTASH_REDIS_REST_URL
+	•	UPSTASH_REDIS_REST_TOKEN
+
+Optional:
+	•	RATELIMIT_ANALYTICS=true
+
+Emails: Logo
+
+To embed the brand logo in outgoing emails, put the file here:
+	•	public/email-logo.png
+
+The backend attaches it with CID (aurumlogo@aurum) and templates render it via:
+<img src="cid:aurumlogo@aurum" />
+
+Deployment (Vercel)
+
+Recommended:
+	1.	Add all env vars in Vercel Project Settings
+	2.	Deploy
+
+Notes:
+	•	API route uses runtime = "nodejs" for nodemailer/Buffer usage.
+	•	Rate limiting requires Upstash env vars.
+
+Scripts
+	•	npm run dev — local dev
+	•	npm run build — production build
+	•	npm run start — start production server
+	•	npm run lint — eslint
+	•	npm run i18n:check — translation consistency check# Aurum
