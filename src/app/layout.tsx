@@ -1,39 +1,42 @@
+import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import "./globals.css";
-import { Cormorant_Upright } from "next/font/google";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import TerminModalProvider from "../components/TerminModalProvider";
-import TerminModal from "../components/TerminModal";
-import CookieBanner from "../components/CookieBanner";
-import CookieHangingTab from "../components/CookieHangingTab";
+import { locales, defaultLocale } from "../../i18n";
 
-export const scriptFont = Cormorant_Upright({
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-});
-
-export const metadata = {
+export const metadata: Metadata = {
   title: "AURUM — Der Goldstandard der Sauberkeit",
   description: "Exklusive Reinigungsdienste by Aurika Makukha",
 };
+
+function resolveLocale(): (typeof locales)[number] {
+  // 1) header (если next-intl/мидлвар прокидывает)
+  const h = headers();
+  const fromHeader =
+      h.get("x-next-intl-locale") ||
+      h.get("x-locale") ||
+      h.get("x-vercel-locale");
+
+  const headerLocale = (fromHeader ?? "").toLowerCase();
+  if (locales.includes(headerLocale as any)) return headerLocale as any;
+
+  // 2) cookie (самый надежный вариант с next-intl middleware)
+  const c = cookies();
+  const cookieLocale = (c.get("NEXT_LOCALE")?.value ?? "").toLowerCase();
+  if (locales.includes(cookieLocale as any)) return cookieLocale as any;
+
+  return defaultLocale;
+}
 
 export default function RootLayout({
                                      children,
                                    }: {
   children: React.ReactNode;
 }) {
+  const lang = resolveLocale();
+
   return (
-      <html lang="de">
-      <body>
-      <TerminModalProvider modal={<TerminModal />}>
-        <Header />
-        <main className="pt-16">{children}</main>
-        <Footer />
-        <CookieBanner />
-        <CookieHangingTab />
-      </TerminModalProvider>
-      </body>
+      <html lang={lang} suppressHydrationWarning>
+      <body>{children}</body>
       </html>
   );
 }

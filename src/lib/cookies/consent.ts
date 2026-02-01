@@ -1,58 +1,72 @@
-export type CookieConsent = {
-  v: number;
+export type Consent = {
   necessary: true;
   analytics: boolean;
   marketing: boolean;
-  ts: number; // unix ms
+  timestamp: string; // ISO
 };
 
-const STORAGE_KEY = "aurum_cookie_consent";
-const VERSION = 1;
+export const STORAGE_KEY = "aurum_cookie_consent_v1";
+export const COOKIE_SETTINGS_EVENT = "aurum:cookie-settings";
 
-export function readConsent(): CookieConsent | null {
-  if (typeof window === "undefined") return null;
+/** Narrow type guard: validates shape to avoid broken JSON causing weird state */
+function isConsent(v: unknown): v is Consent {
+  if (!v || typeof v !== "object") return false;
+
+  const o = v as Record<string, unknown>;
+  return (
+      o.necessary === true &&
+      typeof o.analytics === "boolean" &&
+      typeof o.marketing === "boolean" &&
+      typeof o.timestamp === "string" &&
+      o.timestamp.length >= 10
+  );
+}
+
+function safeGetItem(key: string): string | null {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as CookieConsent;
-    if (!parsed || typeof parsed !== "object") return null;
-    if (parsed.v !== VERSION) return null;
-    if (parsed.necessary !== true) return null;
-    if (typeof parsed.analytics !== "boolean") return null;
-    if (typeof parsed.marketing !== "boolean") return null;
-    if (typeof parsed.ts !== "number") return null;
-    return parsed;
+    if (typeof window === "undefined") return null;
+    return window.localStorage.getItem(key);
+  } catch {
+    // localStorage may be blocked (Safari private mode, strict settings)
+    return null;
+  }
+}
+
+function safeSetItem(key: string, value: string): boolean {
+  try {
+    if (typeof window === "undefined") return false;
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function readConsent(): Consent | null {
+  const raw = safeGetItem(STORAGE_KEY);
+  if (!raw) return null;
+
+  try {
+    const parsed = JSON.parse(raw);
+    return isConsent(parsed) ? parsed : null;
   } catch {
     return null;
   }
 }
 
-export function writeConsent(next: Omit<CookieConsent, "v" | "ts" | "necessary">) {
-  if (typeof window === "undefined") return;
-  const value: CookieConsent = {
-    v: VERSION,
-    necessary: true,
-    analytics: !!next.analytics,
-    marketing: !!next.marketing,
-    ts: Date.now(),
-  };
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-  // let other parts of app react
-  window.dispatchEvent(new CustomEvent("aurum:consent-changed", { detail: value }));
+export function writeConsent(partial: Omit<Consent, "timestamp">): Consent {
+  const consent: Consent = { ...partial, timestamp: new Date().toISOString() };
+
+  // If storage is not available, we still return consent (UI can proceed),
+  // but banner may reappear on next visit — acceptable fallback.
+  safeSetItem(STORAGE_KEY, JSON.stringify(consent));
+
+  return consent;
 }
 
-export function clearConsent() {
+export function openCookieSettings(detail?: { source?: string }) {
   if (typeof window === "undefined") return;
-  window.localStorage.removeItem(STORAGE_KEY);
-  window.dispatchEvent(new CustomEvent("aurum:consent-changed", { detail: null }));
-}
 
-export const CONSENT_EVENTS = {
-  OPEN_SETTINGS: "aurum:open-cookie-settings",
-  CONSENT_CHANGED: "aurum:consent-changed",
-} as const;
-
-export function requestOpenCookieSettings() {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent(CONSENT_EVENTS.OPEN_SETTINGS));
+  // CustomEvent allows future extension without breaking listeners
+  window.dispatchEvent(new CustomEvent(COOKIE_SETTINGS_EVENT, { detail }));
 }

@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 
-import Header from "../../../components/Header";
-import Footer from "../../../components/Footer";
-import TerminModalProvider from "../../../components/TerminModalProvider";
-import TerminModal from "../../../components/TerminModal";
-import CookieBanner from "../../../components/CookieBanner";
-import CookieHangingTab from "../../../components/CookieHangingTab";
+import Header from "../../components/Header";
+import Footer from "../../components/Footer";
+import TerminModalProvider from "../../components/TerminModalProvider";
+import TerminModal from "../../components/TerminModal";
+import CookieBanner from "../../components/CookieBanner";
+import CookieHangingTab from "../../components/CookieHangingTab";
 
-import { locales, defaultLocale } from "../../../../i18n";
+import { locales, defaultLocale } from "../../../i18n";
 
 type Locale = (typeof locales)[number];
 
@@ -19,7 +19,8 @@ export function generateStaticParams() {
 
 async function getMessages(locale: Locale) {
   try {
-    return (await import(`../../../messages/${locale}.json`)).default;
+    // ✅ FIX: ../../messages вместо ../../../messages
+    return (await import(`../../messages/${locale}.json`)).default;
   } catch {
     notFound();
   }
@@ -27,7 +28,8 @@ async function getMessages(locale: Locale) {
 
 function resolveLocale(input: string | undefined): Locale {
   const v = (input ?? defaultLocale).toLowerCase();
-  return locales.includes(v as Locale) ? (v as Locale) : defaultLocale;
+  if (!locales.includes(v as Locale)) notFound();
+  return v as Locale;
 }
 
 export default async function LocaleLayout({
@@ -38,10 +40,6 @@ export default async function LocaleLayout({
   params: { locale: string };
 }) {
   const locale = resolveLocale(params.locale);
-
-  // Если кто-то зайдёт на /fr/... -> 404
-  if (!locales.includes(locale)) notFound();
-
   const messages = await getMessages(locale);
 
   return (
@@ -51,7 +49,6 @@ export default async function LocaleLayout({
           <main className="pt-16 min-h-[calc(100vh-4rem)]">{children}</main>
           <Footer />
 
-          {/* Global UI */}
           <CookieBanner />
           <CookieHangingTab />
         </TerminModalProvider>

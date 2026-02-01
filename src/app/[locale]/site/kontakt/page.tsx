@@ -1,13 +1,40 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import TerminModalInline from "../../../components/TerminModalInline";
+
+import TerminModalInline from "@/components/TerminModalInline";
+
+type Locale = "de" | "en" | "ru";
+
+function normalizeLocale(input: string): Locale {
+  const s = (input || "de").toLowerCase();
+  if (s.startsWith("en")) return "en";
+  if (s.startsWith("ru")) return "ru";
+  return "de";
+}
+
+export async function generateMetadata({
+                                         params,
+                                       }: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = normalizeLocale(params.locale);
+  const t = await getTranslations({ locale, namespace: "contact" });
+
+  return {
+    title: `${t("title")} — AURUM`,
+    description: t("subtitle"),
+  };
+}
 
 export default async function KontaktPage({
                                             params,
                                           }: {
   params: { locale: string };
 }) {
-  const t = await getTranslations({ locale: params.locale, namespace: "contact" });
+  const locale = normalizeLocale(params.locale);
+  const t = await getTranslations({ locale, namespace: "contact" });
+  const base = `/${locale}`;
 
   return (
       <div className="px-6">
@@ -72,9 +99,7 @@ export default async function KontaktPage({
                 </a>
               </div>
 
-              <p className="mt-6 text-xs opacity-55">
-                {t("cards.email.hint")}
-              </p>
+              <p className="mt-6 text-xs opacity-55">{t("cards.email.hint")}</p>
             </div>
 
             {/* Card: How it works */}
@@ -127,7 +152,9 @@ export default async function KontaktPage({
                   <p className="text-xs uppercase tracking-[0.35em] opacity-60">
                     {t("cards.service.region.kicker")}
                   </p>
-                  <p className="mt-2 font-medium">{t("cards.service.region.title")}</p>
+                  <p className="mt-2 font-medium">
+                    {t("cards.service.region.title")}
+                  </p>
                   <p className="mt-2 text-sm opacity-70 leading-relaxed">
                     {t("cards.service.region.text")}
                   </p>
@@ -137,7 +164,9 @@ export default async function KontaktPage({
                   <p className="text-xs uppercase tracking-[0.35em] opacity-60">
                     {t("cards.service.lang.kicker")}
                   </p>
-                  <p className="mt-2 font-medium">{t("cards.service.lang.title")}</p>
+                  <p className="mt-2 font-medium">
+                    {t("cards.service.lang.title")}
+                  </p>
                   <p className="mt-2 text-sm opacity-70 leading-relaxed">
                     {t("cards.service.lang.text")}
                   </p>
@@ -146,15 +175,24 @@ export default async function KontaktPage({
 
               <div className="mt-8 text-xs opacity-55">
                 {t("legal.prefix")}{" "}
-                <Link className="underline underline-offset-4 hover:text-gold transition" href="/datenschutz">
+                <Link
+                    className="underline underline-offset-4 hover:text-gold transition"
+                    href={`${base}/datenschutz`}
+                >
                   {t("legal.datenschutz")}
                 </Link>{" "}
                 ·{" "}
-                <Link className="underline underline-offset-4 hover:text-gold transition" href="/impressum">
+                <Link
+                    className="underline underline-offset-4 hover:text-gold transition"
+                    href={`${base}/impressum`}
+                >
                   {t("legal.impressum")}
                 </Link>{" "}
                 ·{" "}
-                <Link className="underline underline-offset-4 hover:text-gold transition" href="/cookies">
+                <Link
+                    className="underline underline-offset-4 hover:text-gold transition"
+                    href={`${base}/cookies`}
+                >
                   {t("legal.cookies")}
                 </Link>
               </div>
@@ -172,7 +210,9 @@ export default async function KontaktPage({
               <div className="mt-6 space-y-5 text-sm opacity-75 leading-relaxed">
                 {(["1", "2", "3"] as const).map((q) => (
                     <div key={q}>
-                      <p className="font-medium opacity-90">{t(`cards.faq.items.${q}.q`)}</p>
+                      <p className="font-medium opacity-90">
+                        {t(`cards.faq.items.${q}.q`)}
+                      </p>
                       <p className="mt-1">{t(`cards.faq.items.${q}.a`)}</p>
                     </div>
                 ))}

@@ -1,131 +1,200 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { COOKIE_SETTINGS_EVENT, readConsent, writeConsent } from "@/lib/cookies/consent";
 
-type Consent = {
-  necessary: true;
-  analytics: boolean;
-  marketing: boolean;
-  timestamp: string;
-};
-
-const STORAGE_KEY = "aurum_cookie_consent_v1";
-export const COOKIE_SETTINGS_EVENT = "aurum:cookie-settings";
-
-function readConsent(): Consent | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw) as Consent;
-  } catch {
-    return null;
-  }
-}
-
-function writeConsent(partial: Omit<Consent, "timestamp">) {
-  const consent: Consent = { ...partial, timestamp: new Date().toISOString() };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
-  return consent;
+function getFocusable(container: HTMLElement | null) {
+  if (!container) return [];
+  return Array.from(
+      container.querySelectorAll<HTMLElement>(
+          [
+            'a[href]',
+            'button:not([disabled])',
+            'textarea:not([disabled])',
+            'input:not([disabled])',
+            'select:not([disabled])',
+            '[tabindex]:not([tabindex="-1"])',
+          ].join(",")
+      )
+  ).filter((el) => !el.hasAttribute("disabled") && !el.getAttribute("aria-hidden"));
 }
 
 export default function CookieBanner() {
+  const t = useTranslations("cookie");
+
   const [showBanner, setShowBanner] = useState(false);
   const [openSettings, setOpenSettings] = useState(false);
+  const openRef = useRef(openSettings);
+  openRef.current = openSettings;
 
-  // settings state
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
 
-  function hydrateFromExisting() {
-    const existing = readConsent();
-    if (existing) {
-      setAnalytics(Boolean(existing.analytics));
-      setMarketing(Boolean(existing.marketing));
-    } else {
-      setAnalytics(false);
-      setMarketing(false);
-    }
-  }
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const lastFocusRef = useRef<HTMLElement | null>(null);
 
+  const titleId = useMemo(() => "cookie-settings-title", []);
+  const descId = useMemo(() => "cookie-settings-desc", []);
+
+  const hydrateFromExisting = useCallback(() => {
+    const existing = readConsent();
+    setAnalytics(Boolean(existing?.analytics));
+    setMarketing(Boolean(existing?.marketing));
+  }, []);
+
+  const openModal = useCallback(() => {
+    lastFocusRef.current = (document.activeElement as HTMLElement) || null;
+    hydrateFromExisting();
+    setOpenSettings(true);
+    setShowBanner(false);
+  }, [hydrateFromExisting]);
+
+  /** Close modal and restore banner if consent is still missing */
+  const closeModal = useCallback(() => {
+    setOpenSettings(false);
+
+    const existing = readConsent();
+    setShowBanner(!existing);
+
+    // restore focus (next tick: after DOM updates)
+    queueMicrotask(() => {
+      lastFocusRef.current?.focus?.();
+    });
+  }, []);
+
+  // Initial check + listeners (ONE TIME)
   useEffect(() => {
     const existing = readConsent();
-    // если согласия нет — показываем баннер
-    if (!existing) setShowBanner(true);
+    setShowBanner(!existing);
 
-    // слушаем внешнюю кнопку "Cookie-Einstellungen"
-    const onOpenSettings = () => {
-      hydrateFromExisting();
-      setOpenSettings(true);
-      setShowBanner(false); // при открытии настроек баннер не нужен
+    const onOpenSettings = () => openModal();
+    window.addEventListener(COOKIE_SETTINGS_EVENT, onOpenSettings as EventListener);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!openRef.current) return;
+
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeModal();
+        return;
+      }
+
+      // focus trap
+      if (e.key === "Tab") {
+        const focusables = getFocusable(modalRef.current);
+        if (focusables.length === 0) return;
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+
+        const active = document.activeElement as HTMLElement | null;
+
+        if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      }
     };
 
-    window.addEventListener(COOKIE_SETTINGS_EVENT, onOpenSettings as EventListener);
+    window.addEventListener("keydown", onKeyDown);
+
+    // Sync across tabs
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key !== null && ev.key !== "aurum_cookie_consent_v1") return;
+      const c = readConsent();
+      setShowBanner(!c);
+      if (!c && openRef.current) {
+        // if consent got removed, keep modal open, but reflect state
+        hydrateFromExisting();
+      }
+    };
+    window.addEventListener("storage", onStorage);
 
     return () => {
       window.removeEventListener(COOKIE_SETTINGS_EVENT, onOpenSettings as EventListener);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("storage", onStorage);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [closeModal, hydrateFromExisting, openModal]);
+
+  // lock scroll when modal open
+  useEffect(() => {
+    if (!openSettings) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [openSettings]);
+
+  // focus first button when modal opens
+  useEffect(() => {
+    if (!openSettings) return;
+    const focusables = getFocusable(modalRef.current);
+    focusables[0]?.focus?.();
+  }, [openSettings]);
 
   function acceptAll() {
     writeConsent({ necessary: true, analytics: true, marketing: true });
     setShowBanner(false);
     setOpenSettings(false);
+    queueMicrotask(() => lastFocusRef.current?.focus?.());
   }
 
   function acceptNecessaryOnly() {
     writeConsent({ necessary: true, analytics: false, marketing: false });
     setShowBanner(false);
     setOpenSettings(false);
+    queueMicrotask(() => lastFocusRef.current?.focus?.());
   }
 
   function saveSelection() {
     writeConsent({ necessary: true, analytics, marketing });
     setShowBanner(false);
     setOpenSettings(false);
+    queueMicrotask(() => lastFocusRef.current?.focus?.());
   }
 
   return (
       <>
-        {/* Banner (только если нет согласия) */}
         {showBanner && (
             <div className="fixed bottom-4 left-4 right-4 z-[60]">
               <div className="max-w-5xl mx-auto rounded-2xl border border-gold/25 bg-bg/90 backdrop-blur p-5 md:p-6 shadow-2xl">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div className="max-w-3xl">
                     <p className="text-xs uppercase tracking-[0.35em] opacity-70">
-                      Cookies & Datenschutz
+                      {t("banner.kicker")}
                     </p>
-                    <p className="mt-2 text-sm opacity-80 leading-relaxed">
-                      Wir verwenden notwendige Cookies für grundlegende Funktionen. Optional können Sie
-                      Analytics und Marketing erlauben. Sie können Ihre Auswahl jederzeit anpassen.
-                    </p>
+                    <p className="mt-2 text-sm opacity-80 leading-relaxed">{t("banner.text")}</p>
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-2 sm:items-center">
                     <button
-                        onClick={() => {
-                          hydrateFromExisting();
-                          setOpenSettings(true);
-                          setShowBanner(false);
-                        }}
+                        type="button"
+                        onClick={openModal}
                         className="rounded-xl px-4 py-2 border border-gold/30 hover:border-gold/70 transition text-sm"
                     >
-                      Einstellungen
+                      {t("banner.settings")}
                     </button>
 
                     <button
+                        type="button"
                         onClick={acceptNecessaryOnly}
                         className="rounded-xl px-4 py-2 border border-gold/30 hover:border-gold/70 transition text-sm"
                     >
-                      Nur notwendig
+                      {t("banner.necessary")}
                     </button>
 
                     <button
+                        type="button"
                         onClick={acceptAll}
                         className="rounded-xl px-4 py-2 bg-gradient-to-r from-gold to-gold-light text-black font-medium shadow-gold hover:shadow-gold transition text-sm"
                     >
-                      Alle akzeptieren
+                      {t("banner.acceptAll")}
                     </button>
                   </div>
                 </div>
@@ -133,29 +202,36 @@ export default function CookieBanner() {
             </div>
         )}
 
-        {/* Settings modal (можно открыть всегда) */}
         {openSettings && (
             <div
                 className="fixed inset-0 z-[70] bg-black/80 p-4 flex items-center justify-center"
-                onClick={() => setOpenSettings(false)}
+                onMouseDown={closeModal}
             >
               <div
+                  ref={modalRef}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby={titleId}
+                  aria-describedby={descId}
                   className="w-full max-w-xl rounded-2xl border border-gold/40 bg-bg p-6 md:p-8 shadow-2xl"
-                  onClick={(e) => e.stopPropagation()}
+                  onMouseDown={(e) => e.stopPropagation()}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="font-serif text-2xl tracking-wide">Cookie-Einstellungen</h2>
-                    <p className="mt-2 text-sm opacity-75 leading-relaxed">
-                      Notwendige Cookies sind immer aktiv. Optional können Sie Analytics und Marketing
-                      aktivieren.
+                    <h2 id={titleId} className="font-serif text-2xl tracking-wide">
+                      {t("modal.title")}
+                    </h2>
+                    <p id={descId} className="mt-2 text-sm opacity-75 leading-relaxed">
+                      {t("modal.subtitle")}
                     </p>
                   </div>
+
                   <button
+                      type="button"
                       className="text-sm opacity-70 hover:opacity-100"
-                      onClick={() => setOpenSettings(false)}
+                      onClick={closeModal}
                   >
-                    Schließen
+                    {t("modal.close")}
                   </button>
                 </div>
 
@@ -163,13 +239,11 @@ export default function CookieBanner() {
                   <div className="rounded-2xl border border-gold/20 bg-black/40 p-4">
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <p className="text-sm font-medium">Notwendig</p>
-                        <p className="text-xs opacity-70 mt-1">
-                          Für grundlegende Funktionen (z. B. Consent-Speicherung).
-                        </p>
+                        <p className="text-sm font-medium">{t("modal.necessary.title")}</p>
+                        <p className="text-xs opacity-70 mt-1">{t("modal.necessary.text")}</p>
                       </div>
                       <span className="text-xs uppercase tracking-widest opacity-70">
-                    Immer aktiv
+                    {t("modal.alwaysOn")}
                   </span>
                     </div>
                   </div>
@@ -177,10 +251,8 @@ export default function CookieBanner() {
                   <div className="rounded-2xl border border-gold/20 bg-black/40 p-4">
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <p className="text-sm font-medium">Analytics</p>
-                        <p className="text-xs opacity-70 mt-1">
-                          Hilft uns, die Website zu verbessern (z. B. Besucherzahlen).
-                        </p>
+                        <p className="text-sm font-medium">{t("modal.analytics.title")}</p>
+                        <p className="text-xs opacity-70 mt-1">{t("modal.analytics.text")}</p>
                       </div>
                       <label className="inline-flex items-center gap-2 text-sm">
                         <input
@@ -188,7 +260,7 @@ export default function CookieBanner() {
                             checked={analytics}
                             onChange={(e) => setAnalytics(e.target.checked)}
                         />
-                        Aktiv
+                        {t("modal.active")}
                       </label>
                     </div>
                   </div>
@@ -196,10 +268,8 @@ export default function CookieBanner() {
                   <div className="rounded-2xl border border-gold/20 bg-black/40 p-4">
                     <div className="flex items-center justify-between gap-4">
                       <div>
-                        <p className="text-sm font-medium">Marketing</p>
-                        <p className="text-xs opacity-70 mt-1">
-                          Personalisierung & Marketing (nur falls eingesetzt).
-                        </p>
+                        <p className="text-sm font-medium">{t("modal.marketing.title")}</p>
+                        <p className="text-xs opacity-70 mt-1">{t("modal.marketing.text")}</p>
                       </div>
                       <label className="inline-flex items-center gap-2 text-sm">
                         <input
@@ -207,7 +277,7 @@ export default function CookieBanner() {
                             checked={marketing}
                             onChange={(e) => setMarketing(e.target.checked)}
                         />
-                        Aktiv
+                        {t("modal.active")}
                       </label>
                     </div>
                   </div>
@@ -215,16 +285,18 @@ export default function CookieBanner() {
 
                 <div className="mt-6 flex flex-col sm:flex-row gap-2 sm:justify-end">
                   <button
+                      type="button"
                       onClick={acceptNecessaryOnly}
                       className="rounded-xl px-4 py-2 border border-gold/30 hover:border-gold/70 transition text-sm"
                   >
-                    Nur notwendig
+                    {t("modal.necessaryOnly")}
                   </button>
                   <button
+                      type="button"
                       onClick={saveSelection}
                       className="rounded-xl px-4 py-2 bg-gradient-to-r from-gold to-gold-light text-black font-medium shadow-gold hover:shadow-gold transition text-sm"
                   >
-                    Auswahl speichern
+                    {t("modal.save")}
                   </button>
                 </div>
               </div>

@@ -9,7 +9,35 @@
   "home": {
     "subline": "Exklusive Reinigungsdienste by Aurika Makukha",
     "slogan": "Der Goldstandard der Sauberkeit",
-    "servicesCta": "Dienstleistungen ansehen"
+    "servicesCta": "Dienstleistungen ansehen",
+    "philosophyBlock": {
+      "title": "Die AURUM-Philosophie:\nLeidenschaft für Perfektion",
+      "text": "Seit über 10 Jahren widme ich mich der Betreuung anspruchsvoller Privathaushalte. Reinigung ist für mich wie Musik: Man spürt jede Nuance und achtet auf jedes Detail. Ordnung bedeutet Lebensqualität, Struktur und inneren Frieden.",
+      "cta": "Mehr über meine Vision"
+    },
+    "colorSystem": {
+      "title": "Maximale Hygiene durch das 4-Farben-System",
+      "subtitle": "Klare Trennung der Tücher reduziert Keimverschleppung und sorgt für einen sichtbaren, sicheren Standard — besonders in sensiblen Bereichen.",
+      "caption": "AURUM Standard",
+      "items": {
+        "red": {
+          "title": "ROT (WC/Sanitär)",
+          "text": "Höchste Hygiene für den sensibelsten Bereich. Ausschließlich für Toiletten und Urinale."
+        },
+        "yellow": {
+          "title": "GELB (Sanitärbereich)",
+          "text": "Spezialisierter Einsatz für Waschbecken, Fliesen und Armaturen im Badezimmer."
+        },
+        "blue": {
+          "title": "BLAU (Allgemeine Oberflächen)",
+          "text": "Schonende Pflege für Möbel, Tische und Oberflächen in Wohnräumen."
+        },
+        "green": {
+          "title": "GRÜN (Küche)",
+          "text": "Keimfreie Sauberkeit für Arbeitsplatten und Küchenbereiche."
+        }
+      }
+    }
   },
   "termin": {
     "kicker": "Termin",
@@ -158,6 +186,12 @@
       "title": "Ergebnisse, die man auf den ersten Blick spürt.",
       "subtitle": "Premium-Reinigung ist sichtbar: Licht, Kanten, Übergänge, Oberflächen — dort entsteht der Goldstandard."
     },
+    "slider": {
+      "empty": "Keine Bilder verfügbar.",
+      "prevAria": "Vorheriges Bild",
+      "nextAria": "Nächstes Bild",
+      "dotAria": "Bild {index}"
+    },
     "items": {
       "01": {
         "alt": "AURUM — Detailreinigung: Oberflächen & Licht",
@@ -217,9 +251,21 @@
         "kicker": "Ablauf",
         "title": "So läuft es ab",
         "steps": {
-          "1": { "kicker": "Schritt 1", "title": "Anfrage senden", "text": "Per E-Mail oder über „Termin anfragen“ — mit gewünschter Dienstleistung." },
-          "2": { "kicker": "Schritt 2", "title": "Rückmeldung", "text": "Wir antworten diskret per E-Mail und klären Details zur Planung." },
-          "3": { "kicker": "Schritt 3", "title": "Individuelles Konzept", "text": "Keine Pakete — jedes Objekt wird individuell und vertraulich abgestimmt." }
+          "1": {
+            "kicker": "Schritt 1",
+            "title": "Anfrage senden",
+            "text": "Per E-Mail oder über „Termin anfragen“ — mit gewünschter Dienstleistung."
+          },
+          "2": {
+            "kicker": "Schritt 2",
+            "title": "Rückmeldung",
+            "text": "Wir antworten diskret per E-Mail und klären Details zur Planung."
+          },
+          "3": {
+            "kicker": "Schritt 3",
+            "title": "Individuelles Konzept",
+            "text": "Keine Pakete — jedes Objekt wird individuell und vertraulich abgestimmt."
+          }
         },
         "noteLabel": "Hinweis:",
         "noteText": "Wir veröffentlichen keine Preise auf der Website, da Umfang, Materialien und Anspruch je Objekt variieren."
@@ -242,9 +288,18 @@
         "kicker": "Kurz & Klar",
         "title": "FAQ",
         "items": {
-          "1": { "q": "Wie schnell antworten Sie?", "a": "Per E-Mail — diskret und strukturiert. Bitte planen Sie etwas Zeit ein." },
-          "2": { "q": "Kann ich Fotos senden?", "a": "Ja — am besten über „Termin anfragen“. Bitte nur relevante Bilder." },
-          "3": { "q": "Gibt es Preislisten?", "a": "Nein. Jedes Objekt ist individuell — die Details klären wir vertraulich." }
+          "1": {
+            "q": "Wie schnell antworten Sie?",
+            "a": "Per E-Mail — diskret und strukturiert. Bitte planen Sie etwas Zeit ein."
+          },
+          "2": {
+            "q": "Kann ich Fotos senden?",
+            "a": "Ja — am besten über „Termin anfragen“. Bitte nur relevante Bilder."
+          },
+          "3": {
+            "q": "Gibt es Preislisten?",
+            "a": "Nein. Jedes Objekt ist individuell — die Details klären wir vertraulich."
+          }
         }
       }
     },
@@ -259,7 +314,8 @@
     "emailOnly": "Kontakt ausschließlich per E-Mail",
     "impressum": "Impressum",
     "datenschutz": "Datenschutz",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "cookieSettings": "Cookie-Einstellungen"
   },
   "impressumPage": {
     "meta": {
@@ -297,7 +353,8 @@
         "title": "Streitbeilegung",
         "body": "Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
       }
-    }
+    },
+    "notes": "Wichtig: Ersetzen Sie alle TODO_* Platzhalter durch echte Angaben.\nEntfernen Sie Abschnitte, die nicht zutreffen (Register, USt-IdNr., redaktionelle Verantwortung)."
   },
   "privacyPage": {
     "meta": {
@@ -432,8 +489,7 @@
         "title": "Auswahl ändern",
         "body": "Sie können Ihre Auswahl jederzeit ändern:\n• über die kleine Cookie-Schaltfläche (Tab) am Bildschirmrand\n• oder über den Link im Footer („Cookie-Einstellungen“)."
       }
-    }
+    },
+    "notes": "Hinweis: Sie können Ihre Cookie-Auswahl jederzeit über den Tab am Bildschirmrand oder den Footer-Link anpassen."
   }
 }
-
-

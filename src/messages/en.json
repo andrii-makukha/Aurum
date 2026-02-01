@@ -42,7 +42,35 @@
   "home": {
     "subline": "Exclusive cleaning services by Aurika Makukha",
     "slogan": "The gold standard of cleanliness",
-    "servicesCta": "View services"
+    "servicesCta": "View services",
+    "philosophyBlock": {
+      "title": "The AURUM philosophy:\nPassion for perfection",
+      "text": "For more than 10 years, I have been dedicated to caring for demanding private households. For me, cleaning is like music: you feel every nuance and focus on every detail. Order means quality of life, structure, and inner calm.",
+      "cta": "More about my vision"
+    },
+    "colorSystem": {
+      "title": "Maximum hygiene through the 4-color system",
+      "subtitle": "A clear separation of cloths reduces cross-contamination and ensures a visible, reliable standard — especially in sensitive areas.",
+      "caption": "AURUM standard",
+      "items": {
+        "red": {
+          "title": "RED (WC / toilet)",
+          "text": "Highest hygiene for the most sensitive area. Only for toilets and urinals."
+        },
+        "yellow": {
+          "title": "YELLOW (bathroom)",
+          "text": "Specialized use for sinks, tiles and bathroom fixtures."
+        },
+        "blue": {
+          "title": "BLUE (general surfaces)",
+          "text": "Gentle care for furniture, tables and surfaces in living areas."
+        },
+        "green": {
+          "title": "GREEN (kitchen)",
+          "text": "Hygienic cleanliness for countertops and kitchen areas."
+        }
+      }
+    }
   },
   "servicesPage": {
     "hero": {
@@ -157,6 +185,12 @@
       "kicker": "Gallery",
       "title": "Results you can feel at first glance.",
       "subtitle": "Premium cleaning is visible: light, edges, transitions, surfaces — that’s where the gold standard is created."
+    },
+    "slider": {
+      "empty": "No images available.",
+      "prevAria": "Previous image",
+      "nextAria": "Next image",
+      "dotAria": "Image {index}"
     },
     "items": {
       "01": {
@@ -280,7 +314,8 @@
     "emailOnly": "Contact via email only",
     "impressum": "Imprint",
     "datenschutz": "Privacy policy",
-    "cookies": "Cookies"
+    "cookies": "Cookies",
+    "cookieSettings": "Cookie settings"
   },
   "impressumPage": {
     "meta": {
@@ -322,24 +357,73 @@
     "notes": "Replace all TODO_* placeholders with real data.\nRemove sections that do not apply (register, VAT ID, editorial responsibility)."
   },
   "privacyPage": {
-    "meta": { "title": "Privacy policy — AURUM", "description": "Information about the processing of personal data" },
-    "heading": { "kicker": "Legal", "title": "Privacy policy", "subtitle": "Information under GDPR and German law (TDDDG for cookies/device storage)." },
+    "meta": {
+      "title": "Privacy policy — AURUM",
+      "description": "Information about the processing of personal data"
+    },
+    "heading": {
+      "kicker": "Legal",
+      "title": "Privacy policy",
+      "subtitle": "Information under GDPR and German law (TDDDG for cookies/device storage)."
+    },
     "disclaimer": "Note: The German version is legally binding. This is an informational translation.",
     "sections": {
-      "controller": { "title": "1. Controller", "body": "Controller:\nAurika Makukha — AURUM\nAddress: TODO_STRASSE_HAUSNUMMER, TODO_PLZ_ORT, Germany\nEmail: TODO_EMAIL" },
-      "general": { "title": "2. General information", "body": "We process personal data only in accordance with applicable laws (in particular GDPR). This policy explains purposes, scope, legal bases and your rights." },
-      "hosting": { "title": "3. Hosting / technical provision", "body": "Hosting provider: TODO_HOSTING_ANBIETER.\nFor technical provision, data such as IP address and timestamps may be processed.\nLegal basis: Art. 6(1)(f) GDPR (legitimate interest in secure and stable operation)." },
-      "serverLogs": { "title": "4. Server log files", "body": "When you access the website, the following data may be processed:\n• IP address\n• date and time\n• requested page/file\n• referrer URL\n• user agent (browser/OS)\n• status codes / transferred data\nPurpose: security, stability and troubleshooting.\nLegal basis: Art. 6(1)(f) GDPR." },
-      "contactEmail": { "title": "5. Contact by email", "body": "If you contact us by email, we process your data to handle your request.\nLegal basis: Art. 6(1)(b) GDPR and/or Art. 6(1)(f) GDPR." },
-      "appointmentForm": { "title": "6. Appointment request form", "body": "When using the form, we process your details (name, contact, service, message) to handle your request.\nLegal basis: Art. 6(1)(b) GDPR and/or Art. 6(1)(f) GDPR." },
-      "uploads": { "title": "7. Photo uploads", "body": "Uploaded photos are used only to assess your request.\nPlease upload only relevant images and avoid unnecessary personal information.\nLegal basis: Art. 6(1)(b) and/or Art. 6(1)(f) GDPR." },
-      "cookies": { "title": "8. Cookies / LocalStorage (TDDDG)", "body": "We use technically necessary storage (e.g., to save cookie settings).\nConsent-based cookies/trackers (analytics/marketing) are used only with your explicit consent.\nLegal bases: § 25(2) TDDDG (necessary) / § 25(1) TDDDG + Art. 6(1)(a) GDPR (consent).\nAnalytics/marketing status: TODO_STATUS." },
-      "recipients": { "title": "9. Recipients / sharing", "body": "We share data only when necessary or legally required.\nPossible recipients: hosting provider, email service provider.\nThird-country transfers (outside EU/EEA): TODO_DRITTLAND." },
-      "retention": { "title": "10. Retention", "body": "We store data only as long as needed to handle your request or to meet legal obligations.\nServer logs are typically deleted after a short period unless needed for security." },
-      "rights": { "title": "11. Your rights", "body": "You have rights to access, rectification, deletion, restriction, portability and objection. If processing is based on consent, you may withdraw consent at any time." },
-      "complaint": { "title": "12. Right to complain", "body": "You have the right to lodge a complaint with a supervisory authority (Art. 77 GDPR)." },
-      "security": { "title": "13. Security", "body": "We apply appropriate technical and organizational measures to protect your data." },
-      "updates": { "title": "14. Updates", "body": "We may update this policy if necessary, e.g., due to website changes or legal requirements." }
+      "controller": {
+        "title": "1. Controller",
+        "body": "Controller:\nAurika Makukha — AURUM\nAddress: TODO_STRASSE_HAUSNUMMER, TODO_PLZ_ORT, Germany\nEmail: TODO_EMAIL"
+      },
+      "general": {
+        "title": "2. General information",
+        "body": "We process personal data only in accordance with applicable laws (in particular GDPR). This policy explains purposes, scope, legal bases and your rights."
+      },
+      "hosting": {
+        "title": "3. Hosting / technical provision",
+        "body": "Hosting provider: TODO_HOSTING_ANBIETER.\nFor technical provision, data such as IP address and timestamps may be processed.\nLegal basis: Art. 6(1)(f) GDPR (legitimate interest in secure and stable operation)."
+      },
+      "serverLogs": {
+        "title": "4. Server log files",
+        "body": "When you access the website, the following data may be processed:\n• IP address\n• date and time\n• requested page/file\n• referrer URL\n• user agent (browser/OS)\n• status codes / transferred data\nPurpose: security, stability and troubleshooting.\nLegal basis: Art. 6(1)(f) GDPR."
+      },
+      "contactEmail": {
+        "title": "5. Contact by email",
+        "body": "If you contact us by email, we process your data to handle your request.\nLegal basis: Art. 6(1)(b) GDPR and/or Art. 6(1)(f) GDPR."
+      },
+      "appointmentForm": {
+        "title": "6. Appointment request form",
+        "body": "When using the form, we process your details (name, contact, service, message) to handle your request.\nLegal basis: Art. 6(1)(b) GDPR and/or Art. 6(1)(f) GDPR."
+      },
+      "uploads": {
+        "title": "7. Photo uploads",
+        "body": "Uploaded photos are used only to assess your request.\nPlease upload only relevant images and avoid unnecessary personal information.\nLegal basis: Art. 6(1)(b) and/or Art. 6(1)(f) GDPR."
+      },
+      "cookies": {
+        "title": "8. Cookies / LocalStorage (TDDDG)",
+        "body": "We use technically necessary storage (e.g., to save cookie settings).\nConsent-based cookies/trackers (analytics/marketing) are used only with your explicit consent.\nLegal bases: § 25(2) TDDDG (necessary) / § 25(1) TDDDG + Art. 6(1)(a) GDPR (consent).\nAnalytics/marketing status: TODO_STATUS."
+      },
+      "recipients": {
+        "title": "9. Recipients / sharing",
+        "body": "We share data only when necessary or legally required.\nPossible recipients: hosting provider, email service provider.\nThird-country transfers (outside EU/EEA): TODO_DRITTLAND."
+      },
+      "retention": {
+        "title": "10. Retention",
+        "body": "We store data only as long as needed to handle your request or to meet legal obligations.\nServer logs are typically deleted after a short period unless needed for security."
+      },
+      "rights": {
+        "title": "11. Your rights",
+        "body": "You have rights to access, rectification, deletion, restriction, portability and objection. If processing is based on consent, you may withdraw consent at any time."
+      },
+      "complaint": {
+        "title": "12. Right to complain",
+        "body": "You have the right to lodge a complaint with a supervisory authority (Art. 77 GDPR)."
+      },
+      "security": {
+        "title": "13. Security",
+        "body": "We apply appropriate technical and organizational measures to protect your data."
+      },
+      "updates": {
+        "title": "14. Updates",
+        "body": "We may update this policy if necessary, e.g., due to website changes or legal requirements."
+      }
     },
     "notes": "Replace all TODO_* placeholders.\nIf you add analytics, external fonts, maps, video embeds, captcha etc., update this policy accordingly."
   },
@@ -405,6 +489,7 @@
         "title": "Change your selection",
         "body": "You can change your choice at any time:\n• via the small cookie button (tab) on the screen edge\n• or via the footer link (“Cookie settings”)."
       }
-    }
+    },
+    "notes": "Note: You can adjust your cookie selection anytime via the screen tab or the footer link."
   }
 }

@@ -5,11 +5,28 @@ import SectionHeading from "@/components/SectionHeading";
 import LuxurySlider from "@/components/LuxurySlider";
 import TerminModalInline from "@/components/TerminModalInline";
 
-export const metadata: Metadata = {
-  title: "Galerie — AURUM",
-  description:
-      "Ergebnisse, die man auf den ersten Blick spürt — Premium-Reinigung & Organisation am Chiemsee.",
-};
+type Locale = "de" | "en" | "ru";
+
+function normalizeLocale(input: string): Locale {
+  const s = (input || "de").toLowerCase();
+  if (s.startsWith("en")) return "en";
+  if (s.startsWith("ru")) return "ru";
+  return "de";
+}
+
+export async function generateMetadata({
+                                         params,
+                                       }: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = normalizeLocale(params.locale);
+  const t = await getTranslations({ locale, namespace: "galleryPage" });
+
+  return {
+    title: `${t("heading.title")} — AURUM`,
+    description: t("heading.subtitle"),
+  };
+}
 
 const ITEMS = ["01", "02", "03", "04"] as const;
 
@@ -18,7 +35,8 @@ export default async function GaleriePage({
                                           }: {
   params: { locale: string };
 }) {
-  const t = await getTranslations({ locale: params.locale, namespace: "galleryPage" });
+  const locale = normalizeLocale(params.locale);
+  const t = await getTranslations({ locale, namespace: "galleryPage" });
 
   const GALLERY = ITEMS.map((id) => ({
     src: `/images/gallery-${id}.webp`,

@@ -6,11 +6,28 @@ import TerminModalInline from "@/components/TerminModalInline";
 import SectionHeading from "@/components/SectionHeading";
 import ServiceCard from "@/components/ServiceCard";
 
-export const metadata: Metadata = {
-  title: "Dienstleistungen — AURUM",
-  description:
-      "Exklusive VIP-Haushaltspflege, Organisation und Premium-Reinigung am Chiemsee — diskret, präzise, werterhaltend.",
-};
+type Locale = "de" | "en" | "ru";
+
+function normalizeLocale(input: string): Locale {
+  const s = (input || "de").toLowerCase();
+  if (s.startsWith("en")) return "en";
+  if (s.startsWith("ru")) return "ru";
+  return "de";
+}
+
+export async function generateMetadata({
+                                         params,
+                                       }: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = normalizeLocale(params.locale);
+  const t = await getTranslations({ locale, namespace: "servicesPage" });
+
+  return {
+    title: `${t("hero.title")} — AURUM`,
+    description: t("hero.text"),
+  };
+}
 
 type ServiceKey =
     | "vip"
@@ -36,8 +53,9 @@ export default async function DienstleistungenPage({
                                                    }: {
   params: { locale: string };
 }) {
-  const t = await getTranslations({ locale: params.locale, namespace: "servicesPage" });
-  const base = `/${params.locale}`;
+  const locale = normalizeLocale(params.locale);
+  const t = await getTranslations({ locale, namespace: "servicesPage" });
+  const base = `/${locale}`;
 
   const servicesOrder: ServiceKey[] = [
     "vip",
@@ -100,8 +118,12 @@ export default async function DienstleistungenPage({
                     key={k}
                     className="rounded-2xl border border-gold/20 bg-black/40 p-6 hover:border-gold/40 transition"
                 >
-                  <h3 className="font-serif text-xl tracking-wide">{t(`philosophy.cards.${k}.title`)}</h3>
-                  <p className="mt-3 text-sm opacity-75 leading-relaxed">{t(`philosophy.cards.${k}.text`)}</p>
+                  <h3 className="font-serif text-xl tracking-wide">
+                    {t(`philosophy.cards.${k}.title`)}
+                  </h3>
+                  <p className="mt-3 text-sm opacity-75 leading-relaxed">
+                    {t(`philosophy.cards.${k}.text`)}
+                  </p>
                 </div>
             ))}
           </div>

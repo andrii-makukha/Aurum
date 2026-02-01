@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* HEX — для кастомного CSS (если где-то есть background: var(--bg)) */
+    --bg: #0a0a0a;
+    --gold: #d4af37;
+    --gold-light: #f9e27d;
+    --text: #e0e0e0;
+
+    /* RGB — ТОЛЬКО для Tailwind с /opacity */
+    --bg-rgb: 10 10 10;
+    --gold-rgb: 212 175 55;
+    --gold-light-rgb: 249 226 125;
+    --text-primary-rgb: 224 224 224;
+    --text-secondary-rgb: 170 170 170;
+
+    /* если хочешь */
+    --accent-primary-rgb: 212 175 55;
+    --accent-secondary-rgb: 249 226 125;
+
+    --font-script: "Allura", cursive;
+}
+
+html,
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Montserrat", sans-serif;
+}
+
+/*
+  IMPORTANT:
+  Лучше не прибивать h1/h2 глобально, потому что ты уже управляешь этим через Tailwind
+  (font-serif, tracking, и т.д.). Но оставим мягко — только letter-spacing.
+*/
+h1,
+h2 {
+    letter-spacing: 0.04em;
+}
+
+.font-script {
+    font-family: var(--font-script), serif;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+}
+
+/* Signature line: elegant reveal + subtle underline draw */
+.signature {
+    display: inline-block;
+    position: relative;
+
+    /* handwriting vibe */
+    font-style: italic;
+    letter-spacing: 0.08em;
+
+    /* soft gold gradient */
+    background: linear-gradient(
+            90deg,
+            rgba(212, 175, 55, 0.65),
+            rgba(249, 226, 125, 0.95),
+            rgba(212, 175, 55, 0.75)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    /* "writing" reveal */
+    clip-path: inset(0 100% 0 0);
+    animation: signature-reveal 1.25s ease-out forwards;
+}
+
+.signature::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.25rem;
+    height: 1px;
+    width: 0;
+
+    background: linear-gradient(
+            90deg,
+            rgba(212, 175, 55, 0),
+            rgba(249, 226, 125, 0.85),
+            rgba(212, 175, 55, 0)
+    );
+
+    opacity: 0.9;
+    animation: signature-underline 0.9s ease-out forwards;
+    animation-delay: 0.35s;
+}
+
+@keyframes signature-reveal {
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes signature-underline {
+    to {
+        width: 100%;
+    }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .signature {
+        animation: none;
+        clip-path: none;
+    }
+    .signature::after {
+        animation: none;
+        width: 100%;
+    }
+}
+
+/* Gold wordmark for AURUM */
+.gold-title {
+    background: linear-gradient(
+            180deg,
+            #f9e27d 0%,
+            #e6c35c 30%,
+            #d4af37 55%,
+            #bfa233 75%,
+            #f9e27d 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    /* depth without shine */
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 30px rgba(0, 0, 0, 0.55);
+}

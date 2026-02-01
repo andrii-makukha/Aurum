@@ -1,15 +1,19 @@
 "use client";
 
-import { COOKIE_SETTINGS_EVENT } from "./CookieBanner";
+import { openCookieSettings } from "@/lib/cookies/consent";
+import { useTranslations } from "next-intl";
 
 export default function CookieSettingsLink() {
+  const t = useTranslations("cookie");
+
   return (
       <button
           type="button"
-          onClick={() => window.dispatchEvent(new Event(COOKIE_SETTINGS_EVENT))}
-          className="hover:opacity-100 transition"
+          aria-haspopup="dialog"
+          onClick={() => openCookieSettings({ source: "footer" })}
+          className="opacity-80 hover:opacity-100 transition underline underline-offset-4"
       >
-        Cookie-Einstellungen
+        {t("footerLink")}
       </button>
   );
 }

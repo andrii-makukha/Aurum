@@ -1,13 +1,39 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import TerminModalInline from "../../../components/TerminModalInline";
+
+import TerminModalInline from "@/components/TerminModalInline";
+
+type Locale = "de" | "en" | "ru";
+
+function normalizeLocale(input: string): Locale {
+  const s = (input || "de").toLowerCase();
+  if (s.startsWith("en")) return "en";
+  if (s.startsWith("ru")) return "ru";
+  return "de";
+}
+
+export async function generateMetadata({
+                                         params,
+                                       }: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  const locale = normalizeLocale(params.locale);
+  const t = await getTranslations({ locale, namespace: "about" });
+
+  return {
+    title: `${t("title")} — AURUM`,
+    description: t("subtitle"),
+  };
+}
 
 export default async function UeberMichPage({
                                               params,
                                             }: {
   params: { locale: string };
 }) {
-  const t = await getTranslations({ locale: params.locale, namespace: "about" });
+  const locale = normalizeLocale(params.locale);
+  const t = await getTranslations({ locale, namespace: "about" });
 
   return (
       <div className="px-6">
