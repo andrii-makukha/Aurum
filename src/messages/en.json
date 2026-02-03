@@ -6,39 +6,6 @@
     "contact": "Contact",
     "cta": "Request an appointment"
   },
-  "termin": {
-    "kicker": "Appointment",
-    "title": "Request an appointment",
-    "subtitle": "Send your request and we’ll reply discreetly by email.",
-    "close": "Close",
-    "nameLabel": "Name",
-    "namePh": "Your name",
-    "contactLabel": "Contact",
-    "contactPh": "Email or phone number",
-    "serviceLabel": "Service",
-    "serviceSelect": "Please select",
-    "messageLabel": "Message",
-    "messagePh": "Short description (optional)",
-    "filesButton": "Upload photos",
-    "filesEmpty": "No files selected",
-    "filesSelected": "{count} file(s) selected",
-    "filesLabel": "Photos (optional)",
-    "filesHint": "You can add multiple images (e.g., rooms/details).",
-    "cancel": "Cancel",
-    "submit": "Send",
-    "sending": "Sending…",
-    "success": "Thank you. Your request has been sent.",
-    "error": "Something went wrong. Please try again.",
-    "service": {
-      "vip": "Exclusive VIP household care",
-      "lifestyle": "Lifestyle support",
-      "after": "After-construction service",
-      "holiday": "Holiday residences & guest houses",
-      "office": "Private practices & offices",
-      "organizing": "Interior organizing",
-      "concierge": "Concierge & special requests"
-    }
-  },
   "home": {
     "subline": "Exclusive cleaning services by Aurika Makukha",
     "slogan": "The gold standard of cleanliness",
@@ -70,6 +37,44 @@
           "text": "Hygienic cleanliness for countertops and kitchen areas."
         }
       }
+    }
+  },
+  "termin": {
+    "kicker": "Appointment",
+    "title": "Request an appointment",
+    "subtitle": "Send your request and we’ll reply discreetly by email.",
+    "close": "Close",
+    "nameLabel": "Name",
+    "namePh": "Your name",
+    "contactLabel": "Contact",
+    "contactPh": "Email or phone number",
+    "serviceLabel": "Service",
+    "serviceSelect": "Please select",
+    "messageLabel": "Message",
+    "messagePh": "Short description (optional)",
+    "filesButton": "Upload photos",
+    "filesEmpty": "No files selected",
+    "filesSelected": "{count} file(s) selected",
+    "filesLabel": "Photos (optional)",
+    "filesHint": "You can add multiple images (e.g., rooms/details).",
+    "cancel": "Cancel",
+    "submit": "Send",
+    "sending": "Sending…",
+    "success": "Thank you. Your request has been sent.",
+    "error": "Something went wrong. Please try again.",
+    "contactInvalid": "Please enter a valid email address or phone number.",
+    "filesOnlyImages": "Only image files are allowed (e.g., JPG, PNG, WebP, HEIC).",
+    "tooManyFiles": "Too many files. Maximum {max}.",
+    "fileTooLarge": "Files are too large. Please choose smaller images (max 10 MB total).",
+    "rateLimited": "Too many requests. Please try again later.",
+    "service": {
+      "vip": "Exclusive VIP household care",
+      "lifestyle": "Lifestyle support",
+      "after": "After-construction service",
+      "holiday": "Holiday residences & guest houses",
+      "office": "Private practices & offices",
+      "organizing": "Interior organizing",
+      "concierge": "Concierge & special requests"
     }
   },
   "servicesPage": {

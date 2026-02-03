@@ -62,7 +62,11 @@
     "sending": "Senden…",
     "success": "Vielen Dank. Ihre Anfrage wurde gesendet.",
     "error": "Leider gab es ein Problem. Bitte versuchen Sie es erneut.",
-    "service": {
+    "contactInvalid": "Bitte geben Sie eine gültige E-Mail-Adresse oder Telefonnummer ein.",
+    "filesOnlyImages": "Es sind nur Bilddateien erlaubt (z. B. JPG, PNG, WebP, HEIC).",
+    "tooManyFiles": "Zu viele Dateien. Maximal {max}.",
+    "fileTooLarge": "Die Dateien sind zu groß. Bitte wählen Sie kleinere Bilder (max. 10 MB insgesamt).",
+    "rateLimited": "Zu viele Anfragen. Bitte versuchen Sie es später erneut.",    "service": {
       "vip": "Exklusive VIP-Haushaltspflege",
       "lifestyle": "Lifestyle-Entlastung",
       "after": "After-Construction-Service",
