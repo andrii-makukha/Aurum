@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import "./globals.css";
 import { locales, defaultLocale } from "../../i18n";
 
@@ -36,7 +37,10 @@ export default function RootLayout({
 
   return (
       <html lang={lang} suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SpeedInsights />
+      </body>
       </html>
   );
 }
